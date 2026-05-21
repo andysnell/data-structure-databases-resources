@@ -1,0 +1,41 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use Symfony\Component\Console\Application;
+use WickedByte\App\Commands\DistributedLockCommand;
+use WickedByte\App\Commands\EmbedCommand;
+use WickedByte\App\Commands\PhoneBitmapCommand;
+use WickedByte\App\Commands\RateLimitCommand;
+use WickedByte\App\Commands\SemanticCacheCommand;
+use WickedByte\App\Commands\VectorSearchCommand;
+use WickedByte\App\Embedding\EmbeddingClient;
+use function WickedByte\App\env;
+use function WickedByte\App\env_optional;
+use function WickedByte\App\redis_connect;
+
+require __DIR__ . '/../vendor/autoload.php';
+
+$embeddings = new EmbeddingClient(
+    baseUrl: env('EMBEDDING_API_BASE_URL'),
+    apiKey: env('EMBEDDING_API_KEY'),
+    model: env('EMBEDDING_MODEL_NAME'),
+);
+
+$redis = redis_connect(
+    service: env_optional('REDIS_HOST', 'redis'),
+    port: (int) env_optional('REDIS_PORT', '6379'),
+);
+
+$app = new Application('Data Structure Databases Presentation');
+$app->addCommands([
+    new EmbedCommand($embeddings),
+    new RateLimitCommand($redis),
+    new DistributedLockCommand($redis),
+    new PhoneBitmapCommand($redis),
+    new VectorSearchCommand($redis, $embeddings),
+    new SemanticCacheCommand($redis, $embeddings),
+]);
+
+$app->run();

@@ -1,0 +1,46 @@
+# Ignore OS-Generated Metadata Files
+.DS_Store
+Thumbs.db
+
+# Ignore IDE, & AI Directories
+/.aiignore
+/.claude/settings.local.json
+/.claude/skills/*.skill
+/.claude/skills/*-workspace
+/.claude/skills/*/workspace
+/.cursor
+/.idea
+/.junie
+/.phpstorm.meta.php
+/.remember
+/.run
+/.vscode
+.playwright-mcp
+
+scheduled_tasks.lock
+PROMPT.md
+
+# Ignore Local, Build, Test and Vendor Directories
+/.local
+/.cache
+/build
+/dist
+/vendor
+
+# Ignore environment files, except for the default distribution file
+.env
+.env.*
+*.private.env.json
+!.env.dist
+
+# Ignore boilerplate and development tooling files
+docker-compose.override.yml
+docker-compose.override.yaml
+compose.override.yml
+compose.override.yaml
+phpstan-baseline.*.neon
+phpstan-baseline.*.php
+phpstan-baseline.neon
+phpstan-baseline.php
+phpstan.neon
+phpunit.xml

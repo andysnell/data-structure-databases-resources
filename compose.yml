@@ -1,0 +1,68 @@
+name: data-structures-databases-presentation
+
+services:
+  php:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+      target: php
+      args:
+        PHP_IMAGE_TAG: ${PHP_IMAGE_TAG:-8.5-cli}
+    volumes:
+      - type: bind
+        source: ./
+        target: /app
+    user: dev
+    env_file:
+      - .env
+    environment:
+      PHP_IDE_CONFIG: "serverName=cli" # Used by PhpStorm for path mapping
+      # Inherited from the calling environment when set (the Makefile exports
+      # COMPOSER_AUTH only when GITHUB_TOKEN is non-empty). When unset, this
+      # passes through as an empty value rather than a malformed JSON blob
+      # with an empty token, which Composer would warn about.
+      COMPOSER_AUTH: ${COMPOSER_AUTH:-}
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  redis:
+    image: redis:latest
+    ulimits:
+      memlock: -1 # Prevent the kernel from swapping active database memory pages to disk
+    ports:
+      - "63790:6379"
+    volumes:
+      - redis-data:/data
+
+  valkey:
+    image: valkey/valkey:latest
+    ulimits:
+      memlock: -1 # Prevent the kernel from swapping active database memory pages to disk
+    ports:
+      - "63791:6379"
+    volumes:
+      - valkey-data:/data
+
+  dragonfly:
+    image: docker.dragonflydb.io/dragonflydb/dragonfly
+    ulimits:
+      memlock: -1 # Prevent the kernel from swapping active database memory pages to disk
+    ports:
+      - "63792:6379"
+    volumes:
+      - dragonfly-data:/data
+
+  garnet:
+    image: ghcr.io/microsoft/garnet
+    ulimits:
+      memlock: -1 # Prevent the kernel from swapping active database memory pages to disk
+    ports:
+      - "63793:6379"
+    volumes:
+      - garnet-data:/data
+
+volumes:
+  redis-data:
+  valkey-data:
+  dragonfly-data:
+  garnet-data:

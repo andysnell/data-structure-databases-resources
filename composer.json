@@ -1,0 +1,92 @@
+{
+  "name": "andysnell/data-structure-databases-presentation",
+  "description": "Workspace for Developing the 'More than Just a Cache: Data Structure Databases' Presentation",
+  "type": "project",
+  "license": "proprietary",
+  "authors": [
+    {
+      "name": "Andy Snell",
+      "email": "andy@wickedbyte.com"
+    }
+  ],
+  "config": {
+    "allow-plugins": {
+      "phpstan/extension-installer": true
+    },
+    "bump-after-update": true,
+    "sort-packages": true
+  },
+  "require": {
+    "php": "^8.5",
+    "ext-redis": "*",
+    "guzzlehttp/guzzle": "^7.10",
+    "symfony/console": "^8.0.11"
+  },
+  "require-dev": {
+    "php-cs-fixer/shim": "^3.95.1",
+    "php-parallel-lint/php-parallel-lint": "^1.4",
+    "phpstan/extension-installer": "^1.4.3",
+    "phpstan/phpstan": "^2.1.54",
+    "phpstan/phpstan-phpunit": "^2.0.16",
+    "phpunit/phpunit": "^13.1.9",
+    "psy/psysh": "^0.12.22",
+    "rector/rector": "^2.4.3"
+  },
+  "autoload": {
+    "psr-4": {
+      "WickedByte\\App\\": "src/"
+    },
+    "files": [
+      "bootstrap.php"
+    ]
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "WickedByte\\Tests\\App\\": "tests/"
+    }
+  },
+  "scripts": {
+    "ci:cs-check": "@cs-check",
+    "ci:cs-fix": "@cs-fix",
+    "ci:lint": "@lint --no-progress --no-colors",
+    "ci:phpstan": "@phpstan --no-progress --no-interaction --no-ansi",
+    "ci:phpunit": "@php vendor/bin/phpunit --no-interaction --no-progress",
+    "ci:prettier": "@prettier-check",
+    "ci:rector-dry-run": "@rector-dry-run --no-progress-bar --no-ansi",
+    "cs-check": [
+      "@putenv XDEBUG_MODE=off",
+      "@php vendor/bin/php-cs-fixer fix --dry-run --diff"
+    ],
+    "cs-fix": [
+      "@putenv XDEBUG_MODE=off",
+      "@php vendor/bin/php-cs-fixer fix"
+    ],
+    "lint": [
+      "@putenv XDEBUG_MODE=off",
+      "@php vendor/bin/parallel-lint -j $(nproc) --show-deprecated --exclude vendor --exclude .cache ."
+    ],
+    "phpstan": [
+      "@putenv XDEBUG_MODE=off",
+      "@php vendor/bin/phpstan analyse --memory-limit=-1 --verbose"
+    ],
+    "phpunit": [
+      "@putenv XDEBUG_MODE=off",
+      "@php vendor/bin/phpunit"
+    ],
+    "phpunit-coverage": [
+      "@putenv XDEBUG_MODE=coverage",
+      "@php vendor/bin/phpunit --coverage-html=/app/.cache/phpunit"
+    ],
+    "prettier-check": "bunx prettier --check .",
+    "prettier-write": "bunx prettier --write .",
+    "psysh": "@php vendor/bin/psysh",
+    "rector": [
+      "@putenv XDEBUG_MODE=off",
+      "@php vendor/bin/rector process"
+    ],
+    "rector-dry-run": [
+      "@putenv XDEBUG_MODE=off",
+      "@php vendor/bin/rector process --dry-run"
+    ]
+  }
+}

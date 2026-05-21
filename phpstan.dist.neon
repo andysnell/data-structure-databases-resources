@@ -1,0 +1,7 @@
+parameters:
+    level: max
+    tmpDir: .cache/phpstan
+    paths:
+        - src
+        - tests
+    treatPhpDocTypesAsCertain: false
